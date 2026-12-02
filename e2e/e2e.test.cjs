@@ -8,7 +8,10 @@ const API = process.env.API_URL || 'http://localhost:3000';
 (async () => {
   const b = await chromium.launch({ channel: 'chrome' });
   const apiUp = await fetch(API + '/health').then((r) => r.ok).catch(() => false);
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  // Canlı (https) siteden localhost'taki API'ye erişim için Chrome "yerel ağ erişimi" izni ister; testte önceden verilir.
+  let ctx;
+  try { ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['local-network-access'] }); }
+  catch { ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); }
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   const ok = (m) => console.log('✔', m);
