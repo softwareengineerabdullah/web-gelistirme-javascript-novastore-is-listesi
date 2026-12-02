@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #111213;
+  --color-panel: #18191b;
+  --color-raised: #1f2023;
+  --color-line: #2a2c30;
+  --color-line-strong: #3a3d42;
+  --color-text: #ecebe6;
+  --color-mute: #9a9ca1;
+  --color-faint: #66696f;
+
+  --color-signal: #d4f25c;     /* NovaStore vurgu rengi */
+  --color-signal-ink: #1a1f05;
+  --color-high: #ff6a45;
+  --color-medium: #f2c14e;
+  --color-low: #7d8a99;
+  --color-overdue: #ff8466;
+  --color-today: #f2c14e;
+}
+
+@layer base {
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink text-text font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection { background: var(--color-signal); color: var(--color-signal-ink); }
+  input, textarea, select, button { font: inherit; color: inherit; }
+  /* iOS odaklanınca sayfayı yakınlaştırmasın */
+  input, textarea, select { font-size: max(16px, 1em); }
+  @media (min-width: 768px) { input, textarea, select { font-size: inherit; } }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.75); cursor: pointer; }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm text-text placeholder:text-faint
+      outline-none transition-colors duration-150 focus:border-line-strong focus-visible:ring-2 focus-visible:ring-signal/40;
+  }
+  .label { @apply mb-1.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-mute; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-4 py-2.5 text-sm font-semibold text-signal-ink
+      transition-[transform,filter] duration-150 hover:brightness-105 active:scale-[0.98] disabled:opacity-40 disabled:active:scale-100
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm text-mute transition-colors duration-150
+      hover:bg-raised hover:text-text focus-visible:outline-2 focus-visible:outline-signal;
+  }
+  .icon-btn {
+    @apply grid size-8 place-items-center rounded-md text-mute transition-colors duration-150 hover:bg-raised hover:text-text
+      focus-visible:outline-2 focus-visible:outline-signal;
+  }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
