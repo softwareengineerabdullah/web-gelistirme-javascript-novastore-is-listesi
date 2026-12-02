@@ -2,7 +2,7 @@
 
 **Web Geliştirme; JavaScript Eğitimi Projesi**: Software Persona Mesleki Gelişim Programı · Abdullah Tolak
 
-🔗 **Canlı demo:** _NETLIFY_URL_
+🔗 **Canlı demo:** https://novastore-is-listesi.netlify.app
 
 NovaStore, hayali bir e-ticaret şirketi. Bu uygulama, şirketin ekibinin günlük işlerini takip ettiği bir görev listesi: siparişleri paketlemek, stok yenilemek, iadeleri incelemek gibi. Yeni iş **eklenir**, işler **listelenir**, **güncellenir** ve **silinir**. Veriler tarayıcının LocalStorage alanında saklanır; istenirse Backend Geliştirme projesindeki [TaskFlow API](https://github.com/softwareengineerabdullah/backend-gelistirme-taskflow)'ye bağlanılabilir.
 
@@ -48,6 +48,8 @@ npm run dev        # → http://localhost:5173
 
 1. [backend-gelistirme-taskflow](https://github.com/softwareengineerabdullah/backend-gelistirme-taskflow) projesinde `npm install && npm start` çalıştırın (→ `http://localhost:3000`).
 2. Bu uygulamada sağ üstteki **"Tarayıcıda saklanıyor"** düğmesine tıklayın, sonra **TaskFlow API → Bağlan**.
+
+> Canlı siteden (https) bilgisayardaki `localhost` API'sine bağlanırken Chrome bir kez **"yerel ağ erişimi"** izni sorar. **İzin ver** demek yeterli. `npm run dev` ile yerelde açınca bu izin sorulmaz.
 
 Bundan sonra ekleme `POST /tasks`, listeleme `GET /tasks`, güncelleme `PATCH /tasks/:id`, silme `DELETE /tasks/:id` istekleriyle yapılır.
 

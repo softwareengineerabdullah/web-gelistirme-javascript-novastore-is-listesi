@@ -86,7 +86,11 @@ export default function DataSourceMenu({ settings, onChange }: Props) {
                     {state === 'checking' ? '…' : 'Bağlan'}
                   </button>
                 </div>
-                {state === 'fail' && <p className="mt-1.5 text-xs text-overdue" role="alert">API yanıt vermedi. Sunucu çalışıyor mu?</p>}
+                {state === 'fail' && (
+                  <p className="mt-1.5 text-xs leading-relaxed text-overdue" role="alert">
+                    API yanıt vermedi. Sunucu çalışıyor mu? Tarayıcı “yerel ağ erişimi” izni sorduysa <b>İzin ver</b> deyip tekrar deneyin.
+                  </p>
+                )}
               </div>
             </div>
           </div>
