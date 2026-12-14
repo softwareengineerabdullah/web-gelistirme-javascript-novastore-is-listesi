@@ -1,8 +1,6 @@
 import type { Task } from '../interfaces/Task'
 import { addDays } from '../utils/date'
 
-// İlk açılışta gösterilen örnek NovaStore işleri.
-// Teslim tarihleri bugüne göre hesaplanır; böylece liste her zaman güncel görünür.
 export function createSeedTasks(): Task[] {
   const now = Date.now()
   const at = (minutesAgo: number) => new Date(now - minutesAgo * 60_000).toISOString()

@@ -1,7 +1,6 @@
 import type { Task } from '../interfaces/Task'
 import { dayDiff, todayISO } from '../utils/date'
 
-// Vardiya özeti: açık iş, bugün teslim, geciken, tamamlanma oranı
 export default function StatsBar({ tasks }: { tasks: Task[] }) {
   const today = todayISO()
   const open = tasks.filter((t) => t.status !== 'completed')

@@ -3,7 +3,6 @@ import { PRIORITY_RANK } from './labels'
 
 const norm = (s: string) => s.toLocaleLowerCase('tr')
 
-// Filtre + arama + sıralama: saf fonksiyon, bileşenlerden bağımsız.
 export function filterTasks(tasks: Task[], f: TaskFilters): Task[] {
   const q = norm(f.search.trim())
   const list = tasks.filter((t) => {
@@ -15,7 +14,6 @@ export function filterTasks(tasks: Task[], f: TaskFilters): Task[] {
   })
 
   return list.sort((a, b) => {
-    // Tamamlananlar her zaman sonda
     if ((a.status === 'completed') !== (b.status === 'completed')) return a.status === 'completed' ? 1 : -1
     if (f.sort === 'priority') return PRIORITY_RANK[b.priority] - PRIORITY_RANK[a.priority] || byDue(a, b)
     if (f.sort === 'dueDate') return byDue(a, b) || PRIORITY_RANK[b.priority] - PRIORITY_RANK[a.priority]

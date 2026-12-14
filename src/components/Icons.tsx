@@ -1,4 +1,3 @@
-// Küçük, tek renkli SVG ikon seti (harici kütüphane yok)
 type P = { className?: string }
 const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -16,13 +15,4 @@ export const IconSearch = ({ className }: P) => (
 )
 export const IconPlus = ({ className }: P) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden {...base} strokeWidth={2.2}><path d="M12 5v14M5 12h14" /></svg>
-)
-export const IconDatabase = ({ className }: P) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden {...base}><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></svg>
-)
-export const IconServer = ({ className }: P) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden {...base}><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></svg>
-)
-export const IconChevron = ({ className }: P) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden {...base}><path d="M6 9l6 6 6-6" /></svg>
 )

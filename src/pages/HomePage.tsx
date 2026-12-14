@@ -3,7 +3,6 @@ import type { StatusFilter, TaskFilters } from '../interfaces/Task'
 import { useTasks } from '../hooks/useTasks'
 import { filterTasks } from '../utils/filterTasks'
 import { formatLongToday } from '../utils/date'
-import DataSourceMenu from '../components/DataSourceMenu'
 import FilterBar from '../components/FilterBar'
 import StatsBar from '../components/StatsBar'
 import TaskForm from '../components/TaskForm'
@@ -15,7 +14,7 @@ const DEFAULT_FILTERS: TaskFilters = { status: 'active', category: 'all', search
 
 export default function HomePage() {
   const { toast, notify, dismiss } = useToast()
-  const { tasks, loading, settings, changeSettings, addTask, updateTask, toggleDone, deleteTask } = useTasks(notify)
+  const { tasks, loading, addTask, updateTask, toggleDone, deleteTask } = useTasks(notify)
   const [filters, setFilters] = useState<TaskFilters>(DEFAULT_FILTERS)
 
   const visible = useMemo(() => filterTasks(tasks, filters), [tasks, filters])
@@ -36,7 +35,10 @@ export default function HomePage() {
           <h1 className="mt-1 font-display text-[40px] leading-none font-bold tracking-[-0.02em] sm:text-5xl">İş Listesi</h1>
           <p className="mt-2 text-sm text-mute first-letter:uppercase">{formatLongToday()}</p>
         </div>
-        <DataSourceMenu settings={settings} onChange={changeSettings} />
+        <span className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[13px] text-mute">
+          <span className="size-1.5 rounded-full bg-mute" />
+          Tarayıcıda saklanıyor
+        </span>
       </header>
 
       <div className="mt-8">

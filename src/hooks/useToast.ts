@@ -6,7 +6,6 @@ export interface ToastData {
   action?: { label: string; run: () => void }
 }
 
-// Ekranın altında kısa süreli bildirim (ör. "silindi — Geri al")
 export function useToast(duration = 5000) {
   const [toast, setToast] = useState<ToastData | null>(null)
   const timer = useRef<number | undefined>(undefined)

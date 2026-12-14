@@ -1,4 +1,3 @@
-// Görev veri modeli — TaskFlow API'siyle aynı alanlar.
 export type TaskStatus = 'todo' | 'in-progress' | 'completed'
 export type TaskPriority = 'low' | 'medium' | 'high'
 export type TaskCategory = 'stock' | 'order' | 'general'
@@ -11,12 +10,11 @@ export interface Task {
   priority: TaskPriority
   assignee: string
   category: TaskCategory
-  dueDate: string | null // YYYY-AA-GG
+  dueDate: string | null
   createdAt: string
   updatedAt: string
 }
 
-// Formdan gelen, henüz kaydedilmemiş görev
 export type TaskInput = Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'assignee' | 'category' | 'dueDate'>
 
 export type StatusFilter = 'all' | 'active' | 'completed'

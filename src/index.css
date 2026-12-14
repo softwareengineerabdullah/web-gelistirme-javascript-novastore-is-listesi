@@ -14,7 +14,7 @@
   --color-mute: #9a9ca1;
   --color-faint: #66696f;
 
-  --color-signal: #d4f25c;     /* NovaStore vurgu rengi */
+  --color-signal: #d4f25c;
   --color-signal-ink: #1a1f05;
   --color-high: #ff6a45;
   --color-medium: #f2c14e;
@@ -32,7 +32,7 @@
   }
   ::selection { background: var(--color-signal); color: var(--color-signal-ink); }
   input, textarea, select, button { font: inherit; color: inherit; }
-  /* iOS odaklanınca sayfayı yakınlaştırmasın */
+
   input, textarea, select { font-size: max(16px, 1em); }
   @media (min-width: 768px) { input, textarea, select { font-size: inherit; } }
   input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.75); cursor: pointer; }

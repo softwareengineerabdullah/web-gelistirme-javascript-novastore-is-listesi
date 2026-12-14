@@ -14,13 +14,11 @@ interface Props {
 const EMPTY: TaskInput = { title: '', description: '', status: 'todo', priority: 'medium', assignee: '', category: 'stock', dueDate: null }
 const PRIORITY_DOT: Record<TaskPriority, string> = { high: 'bg-high', medium: 'bg-medium', low: 'bg-low' }
 
-// Ekleme ve düzenleme için ortak form. Kurallar TaskFlow API'siyle aynı.
 export default function TaskForm({ mode, initial, assignees, onSubmit, onCancel }: Props) {
   const id = useId()
   const [form, setForm] = useState<TaskInput>(initial ?? EMPTY)
   const [errors, setErrors] = useState<Partial<Record<keyof TaskInput, string>>>({})
   const [saving, setSaving] = useState(false)
-  // Mobilde ekleme formu yalnızca başlık alanıyla başlar; odaklanınca açılır (masaüstünde hep açık).
   const [expanded, setExpanded] = useState(mode === 'edit')
 
   const set = <K extends keyof TaskInput>(key: K, value: TaskInput[K]) => {
@@ -33,7 +31,7 @@ export default function TaskForm({ mode, initial, assignees, onSubmit, onCancel 
     if (form.title.trim().length < 3) e.title = 'Başlık en az 3 karakter olmalı'
     if (!/^[a-z0-9._-]{2,30}$/.test(form.assignee.trim().toLocaleLowerCase('tr'))) e.assignee = 'Sorumlu: 2-30 karakter, boşluksuz (ör. ayse)'
     setErrors(e)
-    if (e.assignee) setExpanded(true) // hatalı alan gizli kalmasın
+    if (e.assignee) setExpanded(true)
     return Object.keys(e).length === 0
   }
 

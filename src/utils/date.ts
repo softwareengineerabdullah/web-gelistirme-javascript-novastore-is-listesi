@@ -1,5 +1,3 @@
-// Tarih yardımcıları (yerel saat dilimine göre)
-
 export function todayISO(): string {
   const d = new Date()
   return toISODate(d)
@@ -18,7 +16,6 @@ export function addDays(days: number): string {
   return toISODate(d)
 }
 
-// İki YYYY-AA-GG tarihi arasındaki gün farkı (b - a)
 export function dayDiff(a: string, b: string): number {
   const [y1, m1, d1] = a.split('-').map(Number)
   const [y2, m2, d2] = b.split('-').map(Number)
@@ -27,7 +24,6 @@ export function dayDiff(a: string, b: string): number {
 
 export type DueTone = 'overdue' | 'today' | 'soon' | 'later' | 'done'
 
-// "2 gün gecikti", "Bugün", "Yarın", "5 gün kaldı"
 export function describeDue(dueDate: string | null, completed: boolean): { text: string; tone: DueTone } | null {
   if (!dueDate) return null
   const diff = dayDiff(todayISO(), dueDate)
@@ -44,7 +40,6 @@ export function formatShort(iso: string): string {
   return new Date(y, m - 1, d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })
 }
 
-// "Çarşamba, 2 Aralık"
 export function formatLongToday(): string {
   const d = new Date()
   const weekday = d.toLocaleDateString('tr-TR', { weekday: 'long' })

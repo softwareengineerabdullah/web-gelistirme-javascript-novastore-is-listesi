@@ -15,7 +15,7 @@ function read(): Task[] {
     const parsed = JSON.parse(raw)
     return Array.isArray(parsed) ? parsed : []
   } catch {
-    return [] // bozuk veri: boş liste ile devam et
+    return []
   }
 }
 
@@ -23,10 +23,7 @@ function write(tasks: Task[]) {
   localStorage.setItem(KEY, JSON.stringify(tasks))
 }
 
-// Tarayıcının LocalStorage alanında çalışan depo. İnternet ya da sunucu gerektirmez.
 export const localTaskRepository: TaskRepository = {
-  kind: 'local',
-
   async list() {
     return read()
   },
